@@ -1,0 +1,146 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "add": "Add",
+    "edit": "Edit",
+    "delete": "Delete",
+    "search": "Search",
+    "export": "Export",
+    "close": "Close",
+    "loading": "Loading…",
+    "signIn": "Sign in",
+    "signOut": "Sign out"
+  },
+  "nav": {
+    "groupMain": "Main",
+    "groupModules": "Modules",
+    "groupAdmin": "Admin",
+    "dashboard": "Dashboard",
+    "contacts": "Contacts",
+    "deals": "Deals / Pipeline",
+    "reports": "Reports",
+    "hr": "HRIS",
+    "inventory": "Inventory",
+    "finance": "Finance",
+    "roles": "Roles & Permission",
+    "audit": "Audit Log",
+    "settings": "Settings"
+  },
+  "page": {
+    "dashboard": { "title": "Dashboard", "crumb": "Home / Overview" },
+    "contacts": { "title": "Contacts", "crumb": "Home / Contacts" },
+    "deals": { "title": "Deals / Pipeline", "crumb": "Home / Deals" },
+    "reports": { "title": "Reports", "crumb": "Home / Reports" },
+    "hr": { "title": "HRIS", "crumb": "Home / Modules / HRIS" },
+    "inventory": { "title": "Inventory", "crumb": "Home / Modules / Inventory" },
+    "finance": { "title": "Finance", "crumb": "Home / Modules / Finance" },
+    "roles": { "title": "Users & Roles", "crumb": "Home / Admin / Users" },
+    "audit": { "title": "Audit Log", "crumb": "Home / Admin / Audit" },
+    "settings": { "title": "Settings", "crumb": "Home / Settings" },
+    "fallback": { "title": "Nova CRM", "crumb": "Home" }
+  },
+  "topbar": {
+    "searchPlaceholder": "Search contacts, deals, reports…",
+    "notifications": "Notifications",
+    "markAllRead": "Mark all read",
+    "allCaughtUp": "You're all caught up.",
+    "toggleTheme": "Toggle theme",
+    "account": "Account menu",
+    "searching": "Searching…",
+    "noResults": "No results found",
+    "noResultsHint": "Try a different name, company, or number.",
+    "searchHint": "Type at least 2 characters to search."
+  },
+  "search": {
+    "contacts": "Contacts",
+    "deals": "Deals",
+    "employees": "Employees",
+    "products": "Products",
+    "invoices": "Invoices",
+    "users": "Users"
+  },
+  "language": {
+    "label": "Language",
+    "id": "Bahasa Indonesia",
+    "en": "English",
+    "idShort": "ID",
+    "enShort": "EN"
+  },
+  "auth": {
+    "login": {
+      "brand": "Nova CRM",
+      "subtitle": "Sign in to your workspace",
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "submit": "Sign in",
+      "noAccount": "No account?",
+      "createOne": "Create one",
+      "forgot": "Forgot password?",
+      "demo": "Demo:"
+    },
+    "register": {
+      "title": "Create your account",
+      "subtitle": "Get started with Nova CRM",
+      "nameLabel": "Full name",
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "confirmLabel": "Confirm",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "created": "Account created — signing you in."
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "subtitle": "We'll email you a reset link",
+      "emailLabel": "Email",
+      "submit": "Send reset link",
+      "back": "Back to sign in",
+      "successTitle": "Check your email",
+      "successBody": "If an account exists for {email}, a reset link is on its way.",
+      "openLink": "Open reset link"
+    },
+    "reset": {
+      "title": "Reset password",
+      "subtitle": "Choose a new password",
+      "newLabel": "New password",
+      "confirmLabel": "Confirm password",
+      "submit": "Reset password",
+      "back": "Back to sign in",
+      "success": "Password reset — please sign in.",
+      "missingToken": "This reset link is missing its token.",
+      "requestNew": "Request a new link"
+    }
+  },
+  "settings": {
+    "profile": { "title": "Profile", "sub": "Your account details" },
+    "appearance": {
+      "title": "Appearance",
+      "sub": "Switch between light and dark glass",
+      "switchLight": "Switch to light",
+      "switchDark": "Switch to dark"
+    },
+    "language": {
+      "title": "Language",
+      "sub": "Choose your preferred language"
+    },
+    "session": { "title": "Session", "sub": "Sign out of this device" },
+    "password": {
+      "title": "Change password",
+      "sub": "Update your account password",
+      "currentLabel": "Current password",
+      "newLabel": "New password",
+      "confirmLabel": "Confirm new password",
+      "submit": "Update password",
+      "success": "Password updated."
+    }
+  },
+  "validation": {
+    "email": "Enter a valid email address.",
+    "passwordMin": "Password must be at least 6 characters.",
+    "nameMin": "Enter your full name.",
+    "passwordMismatch": "Passwords do not match.",
+    "required": "This field is required."
+  }
+}

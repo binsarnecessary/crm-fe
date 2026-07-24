@@ -1,0 +1,472 @@
+<title>CRM Dashboard — Style Explorer</title>
+<style>
+  /* ============ TOKENS (per style) ============ */
+  :root{
+    --bg:#f1f5f9; --surface:#ffffff; --surface-2:#f8fafc; --text:#0f172a; --muted:#64748b;
+    --border:#e2e8f0; --primary:#1e40af; --primary-fg:#ffffff; --accent:#d97706;
+    --good:#16a34a; --good-bg:#dcfce7; --warn:#b45309; --warn-bg:#fef3c7; --bad:#dc2626; --bad-bg:#fee2e2;
+    --radius:8px; --radius-lg:12px; --shadow:0 1px 2px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.10);
+    --shadow-lg:0 4px 16px rgba(15,23,42,.08); --card-border:1px solid var(--border);
+    --font:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    --font-head:"Inter",system-ui,-apple-system,Segoe UI,sans-serif;
+    --head-spacing:-.01em; --head-weight:700; --nav-radius:8px; --pill-radius:999px;
+    --grid-line:#eef2f7; --sidebar-bg:#ffffff; --sidebar-text:#475569; --topbar-bg:rgba(255,255,255,.85);
+  }
+  :root[data-style="saas"]{
+    --bg:#fdf2f4; --surface:#ffffff; --surface-2:#fff7f8; --text:#3f1d2b; --muted:#9a6b78;
+    --border:#f6dde2; --primary:#e11d48; --primary-fg:#ffffff; --accent:#2563eb;
+    --good:#059669; --good-bg:#d1fae5; --warn:#c2410c; --warn-bg:#ffedd5; --bad:#dc2626; --bad-bg:#fee2e2;
+    --radius:14px; --radius-lg:20px; --shadow:0 2px 8px rgba(225,29,72,.08);
+    --shadow-lg:0 12px 30px rgba(225,29,72,.14); --card-border:1px solid var(--border);
+    --font:"Segoe UI",system-ui,-apple-system,sans-serif; --font-head:"Segoe UI",system-ui,sans-serif;
+    --head-spacing:-.02em; --head-weight:800; --nav-radius:12px;
+    --grid-line:#f6e3e7; --sidebar-bg:#ffffff; --sidebar-text:#8a5c69; --topbar-bg:rgba(255,255,255,.8);
+  }
+  :root[data-style="dark"]{
+    --bg:#070b14; --surface:#0f1626; --surface-2:#131c2e; --text:#e5edf7; --muted:#8595ad;
+    --border:#1e293b; --primary:#3b82f6; --primary-fg:#ffffff; --accent:#f59e0b;
+    --good:#34d399; --good-bg:#052e2b; --warn:#fbbf24; --warn-bg:#3a2a06; --bad:#f87171; --bad-bg:#3a1414;
+    --radius:8px; --radius-lg:12px; --shadow:0 1px 2px rgba(0,0,0,.5);
+    --shadow-lg:0 8px 30px rgba(0,0,0,.6); --card-border:1px solid var(--border);
+    --font:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace; --font-head:ui-monospace,"Cascadia Code",Consolas,monospace;
+    --head-spacing:0; --head-weight:600; --nav-radius:6px;
+    --grid-line:#182234; --sidebar-bg:#0b111d; --sidebar-text:#8595ad; --topbar-bg:rgba(11,17,29,.8);
+  }
+  :root[data-style="glass"]{
+    --bg:#e6ecff; --surface:rgba(255,255,255,.55); --surface-2:rgba(255,255,255,.35); --text:#1e213a; --muted:#5b6180;
+    --border:rgba(255,255,255,.7); --primary:#6d28d9; --primary-fg:#ffffff; --accent:#0ea5e9;
+    --good:#059669; --good-bg:rgba(16,185,129,.15); --warn:#b45309; --warn-bg:rgba(245,158,11,.15); --bad:#dc2626; --bad-bg:rgba(220,38,38,.14);
+    --radius:16px; --radius-lg:22px; --shadow:0 4px 24px rgba(80,70,180,.14);
+    --shadow-lg:0 16px 50px rgba(80,70,180,.22); --card-border:1px solid rgba(255,255,255,.6);
+    --font:system-ui,-apple-system,"Segoe UI",sans-serif; --font-head:system-ui,"Segoe UI",sans-serif;
+    --head-spacing:-.01em; --head-weight:700; --nav-radius:12px;
+    --grid-line:rgba(120,110,200,.18); --sidebar-bg:rgba(255,255,255,.45); --sidebar-text:#4b5170; --topbar-bg:rgba(255,255,255,.4);
+  }
+  :root[data-style="brutal"]{
+    --bg:#fffceb; --surface:#ffffff; --surface-2:#fff9dd; --text:#111111; --muted:#555555;
+    --border:#111111; --primary:#111111; --primary-fg:#ffe600; --accent:#ff4d00;
+    --good:#008a3c; --good-bg:#c9ffd8; --warn:#a35a00; --warn-bg:#ffe08a; --bad:#d90429; --bad-bg:#ffd0d5;
+    --radius:0px; --radius-lg:0px; --shadow:4px 4px 0 #111111; --shadow-lg:6px 6px 0 #111111;
+    --card-border:2px solid #111111;
+    --font:"Arial Black","Helvetica Neue",Arial,sans-serif; --font-head:"Arial Black",Arial,sans-serif;
+    --head-spacing:-.02em; --head-weight:900; --nav-radius:0px; --pill-radius:0px;
+    --grid-line:#eadf9f; --sidebar-bg:#ffe600; --sidebar-text:#111111; --topbar-bg:#ffffff;
+  }
+
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+    transition:background .3s,color .3s;-webkit-font-smoothing:antialiased;}
+  :root[data-style="glass"] body{
+    background:
+      radial-gradient(1000px 600px at 10% -10%,#a5b4fc55,transparent),
+      radial-gradient(900px 500px at 100% 0%,#7dd3fc55,transparent),
+      radial-gradient(800px 800px at 50% 120%,#f0abfc44,transparent),#e6ecff;
+    background-attachment:fixed;}
+  h1,h2,h3,h4{font-family:var(--font-head);letter-spacing:var(--head-spacing);margin:0;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+  .tnum{font-variant-numeric:tabular-nums;}
+
+  /* ============ STYLE SWITCHER ============ */
+  .switcher{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    padding:12px 18px;background:var(--surface);border-bottom:var(--card-border);
+    box-shadow:var(--shadow);backdrop-filter:saturate(1.2) blur(6px);}
+  .switcher .brand{font-weight:800;font-size:14px;margin-right:6px;letter-spacing:-.02em;}
+  .switcher .brand small{font-weight:500;color:var(--muted);}
+  .sw-btn{padding:7px 13px;border:var(--card-border);background:var(--surface-2);color:var(--text);
+    border-radius:var(--nav-radius);font-size:12.5px;font-weight:600;transition:all .15s;}
+  .sw-btn:hover{transform:translateY(-1px);}
+  .sw-btn[aria-pressed="true"]{background:var(--primary);color:var(--primary-fg);border-color:var(--primary);}
+  :root[data-style="brutal"] .sw-btn[aria-pressed="true"]{box-shadow:var(--shadow);}
+  .sw-hint{margin-left:auto;font-size:11.5px;color:var(--muted);}
+
+  /* ============ APP SHELL ============ */
+  .app{display:grid;grid-template-columns:232px 1fr;min-height:100vh;}
+  @media(max-width:860px){.app{grid-template-columns:1fr;} .sidebar{display:none;}}
+
+  /* sidebar */
+  .sidebar{background:var(--sidebar-bg);border-right:var(--card-border);padding:18px 14px;
+    display:flex;flex-direction:column;gap:6px;position:sticky;top:57px;height:calc(100vh - 57px);}
+  :root[data-style="glass"] .sidebar{backdrop-filter:blur(20px);}
+  .logo{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:800;margin-bottom:14px;
+    padding:2px 6px;letter-spacing:-.02em;}
+  .logo .mark{width:26px;height:26px;border-radius:var(--nav-radius);background:var(--primary);
+    color:var(--primary-fg);display:grid;place-items:center;flex:none;}
+  .nav-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+    padding:10px 8px 4px;font-weight:700;}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--nav-radius);
+    color:var(--sidebar-text);font-size:13px;font-weight:600;transition:all .15s;border:1px solid transparent;}
+  .nav-item svg{width:17px;height:17px;flex:none;}
+  .nav-item:hover{background:var(--surface-2);}
+  .nav-item.active{background:var(--primary);color:var(--primary-fg);}
+  :root[data-style="brutal"] .nav-item.active{border:var(--card-border);box-shadow:var(--shadow);}
+  .side-user{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--radius);
+    background:var(--surface-2);border:var(--card-border);}
+  .side-user .av{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:13px;flex:none;}
+  :root[data-style="brutal"] .side-user .av{border-radius:0;}
+  .side-user .nm{font-size:12.5px;font-weight:700;line-height:1.2;}
+  .side-user .rl{font-size:10.5px;color:var(--muted);}
+
+  /* main */
+  .main{display:flex;flex-direction:column;min-width:0;}
+  .topbar{position:sticky;top:57px;z-index:20;display:flex;align-items:center;gap:14px;
+    padding:14px 22px;background:var(--topbar-bg);border-bottom:var(--card-border);backdrop-filter:blur(8px);}
+  .topbar h1{font-size:19px;font-weight:var(--head-weight);}
+  .topbar .crumb{font-size:11.5px;color:var(--muted);margin-top:1px;}
+  .search{margin-left:14px;flex:1;max-width:340px;display:flex;align-items:center;gap:8px;
+    background:var(--surface-2);border:var(--card-border);border-radius:var(--radius);padding:8px 12px;}
+  .search input{border:none;background:transparent;outline:none;color:var(--text);font-size:13px;width:100%;}
+  .search svg{width:16px;height:16px;color:var(--muted);flex:none;}
+  .icon-btn{position:relative;width:38px;height:38px;border-radius:var(--radius);border:var(--card-border);
+    background:var(--surface);display:grid;place-items:center;color:var(--text);}
+  .icon-btn svg{width:18px;height:18px;}
+  .badge-dot{position:absolute;top:6px;right:7px;min-width:15px;height:15px;padding:0 3px;border-radius:999px;
+    background:var(--bad);color:#fff;font-size:9px;font-weight:800;display:grid;place-items:center;}
+  .top-av{width:38px;height:38px;border-radius:50%;background:var(--primary);color:var(--primary-fg);
+    display:grid;place-items:center;font-weight:800;font-size:14px;}
+  :root[data-style="brutal"] .top-av{border-radius:0;border:var(--card-border);}
+
+  .content{padding:22px;display:flex;flex-direction:column;gap:20px;}
+
+  /* KPI cards */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.kpis{grid-template-columns:1fr;}}
+  .card{background:var(--surface);border:var(--card-border);border-radius:var(--radius-lg);
+    box-shadow:var(--shadow);padding:16px 18px;}
+  :root[data-style="glass"] .card{backdrop-filter:blur(18px);}
+  .kpi .k-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);
+    font-size:12px;font-weight:600;}
+  .kpi .k-ico{width:30px;height:30px;border-radius:var(--radius);display:grid;place-items:center;
+    background:var(--surface-2);color:var(--primary);}
+  .kpi .k-ico svg{width:16px;height:16px;}
+  .kpi .k-val{font-size:27px;font-weight:var(--head-weight);margin-top:10px;letter-spacing:-.02em;}
+  .kpi .k-delta{font-size:12px;font-weight:700;margin-top:2px;display:flex;align-items:center;gap:5px;}
+  .kpi .k-delta.up{color:var(--good);} .kpi .k-delta.down{color:var(--bad);}
+  .kpi .spark{margin-top:8px;width:100%;height:34px;display:block;}
+
+  /* charts row */
+  .charts{display:grid;grid-template-columns:2fr 1fr;gap:16px;}
+  @media(max-width:980px){.charts{grid-template-columns:1fr;}}
+  .card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+  .card-head h3{font-size:14.5px;font-weight:var(--head-weight);}
+  .card-head .sub{font-size:11.5px;color:var(--muted);}
+  .seg{display:flex;gap:2px;background:var(--surface-2);border:var(--card-border);border-radius:var(--radius);padding:2px;}
+  .seg button{border:none;background:transparent;color:var(--muted);font-size:11px;font-weight:700;
+    padding:4px 9px;border-radius:calc(var(--radius) - 2px);}
+  .seg button.on{background:var(--primary);color:var(--primary-fg);}
+
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--muted);}
+  .legend span{display:flex;align-items:center;gap:6px;}
+  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block;}
+
+  .split{display:grid;grid-template-columns:3fr 2fr;gap:16px;}
+  @media(max-width:980px){.split{grid-template-columns:1fr;}}
+
+  /* activity feed */
+  .feed{display:flex;flex-direction:column;gap:2px;}
+  .feed-item{display:flex;gap:11px;padding:10px 2px;border-bottom:1px solid var(--grid-line);}
+  .feed-item:last-child{border-bottom:none;}
+  .feed-item .fi{width:30px;height:30px;border-radius:var(--radius);flex:none;display:grid;place-items:center;
+    background:var(--surface-2);color:var(--primary);}
+  .feed-item .fi svg{width:15px;height:15px;}
+  .feed-item .ft{font-size:12.5px;line-height:1.45;}
+  .feed-item .ft b{font-weight:700;}
+  .feed-item .fm{font-size:11px;color:var(--muted);margin-top:1px;}
+
+  /* table */
+  .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+  .chip{padding:6px 12px;border:var(--card-border);background:var(--surface-2);border-radius:var(--pill-radius);
+    font-size:12px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px;}
+  .chip.on{background:var(--primary);color:var(--primary-fg);border-color:var(--primary);}
+  .btn{padding:8px 14px;border:var(--card-border);background:var(--surface);color:var(--text);
+    border-radius:var(--radius);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:7px;}
+  .btn svg{width:15px;height:15px;}
+  .btn.primary{background:var(--primary);color:var(--primary-fg);border-color:var(--primary);}
+  :root[data-style="brutal"] .btn{box-shadow:var(--shadow);}
+  .tbl-search{margin-left:auto;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  thead th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+    font-weight:700;padding:10px 12px;border-bottom:var(--card-border);cursor:pointer;white-space:nowrap;}
+  thead th .arw{opacity:.4;font-size:9px;}
+  tbody td{padding:12px;border-bottom:1px solid var(--grid-line);vertical-align:middle;}
+  tbody tr:hover{background:var(--surface-2);}
+  .who{display:flex;align-items:center;gap:10px;}
+  .who .av{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;
+    color:#fff;font-weight:800;font-size:12px;}
+  :root[data-style="brutal"] .who .av{border-radius:0;border:1.5px solid #111;}
+  .who .nm{font-weight:700;} .who .em{font-size:11px;color:var(--muted);}
+  .pill{padding:3px 10px;border-radius:var(--pill-radius);font-size:11px;font-weight:800;white-space:nowrap;}
+  .pill.won{background:var(--good-bg);color:var(--good);}
+  .pill.open{background:var(--warn-bg);color:var(--warn);}
+  .pill.lost{background:var(--bad-bg);color:var(--bad);}
+  .role{padding:2px 9px;border-radius:var(--pill-radius);font-size:10.5px;font-weight:800;
+    border:1.5px solid currentColor;}
+  .role.admin{color:var(--primary);} .role.manager{color:var(--accent);} .role.staff{color:var(--muted);}
+  .tbl-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;
+    font-size:12px;color:var(--muted);flex-wrap:wrap;gap:10px;}
+  .pager{display:flex;gap:4px;}
+  .pager button{width:32px;height:32px;border:var(--card-border);background:var(--surface);color:var(--text);
+    border-radius:var(--radius);font-size:12px;font-weight:700;}
+  .pager button.on{background:var(--primary);color:var(--primary-fg);border-color:var(--primary);}
+
+  /* toast */
+  .toast-wrap{position:fixed;bottom:22px;right:22px;z-index:100;display:flex;flex-direction:column;gap:10px;}
+  .toast{background:var(--surface);border:var(--card-border);border-radius:var(--radius);box-shadow:var(--shadow-lg);
+    padding:12px 16px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;
+    animation:tin .25s ease;}
+  .toast .dotok{width:9px;height:9px;border-radius:50%;background:var(--good);}
+  @keyframes tin{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+</style>
+
+<h2 class="sr-only">Interaktif mockup dashboard CRM dengan pilihan lima gaya visual.</h2>
+
+<div class="switcher" role="group" aria-label="Pilih gaya visual">
+  <span class="brand">Style Explorer<br><small>Nova CRM — pilih gaya</small></span>
+  <button class="sw-btn" data-set="enterprise" aria-pressed="true">Clean Enterprise</button>
+  <button class="sw-btn" data-set="saas" aria-pressed="false">Modern SaaS</button>
+  <button class="sw-btn" data-set="dark" aria-pressed="false">Dark Sleek</button>
+  <button class="sw-btn" data-set="glass" aria-pressed="false">Glassmorphism</button>
+  <button class="sw-btn" data-set="brutal" aria-pressed="false">Neubrutalism</button>
+  <span class="sw-hint">Klik gaya untuk melihat seluruh dashboard berganti tampilan →</span>
+</div>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo"><span class="mark">N</span>Nova CRM</div>
+    <div class="nav-label">Utama</div>
+    <a class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Dashboard</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>Contacts</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>Deals / Pipeline</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Reports</a>
+    <div class="nav-label">Admin</div>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-9M14 17H5M17 3l3 4-3 4M7 21l-3-4 3-4"/></svg>Roles & Permission</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Audit Log</a>
+    <a class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1l-.4-2.6H10l-.4 2.6a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6c.1-.3.1-.7.1-1z"/></svg>Settings</a>
+    <div class="side-user">
+      <div class="av">RA</div>
+      <div><div class="nm">Rangga A.</div><div class="rl">Administrator</div></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div><h1>Dashboard</h1><div class="crumb">Home / Overview</div></div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input placeholder="Cari kontak, deal, laporan…" aria-label="Pencarian global"/>
+      </div>
+      <button class="icon-btn" id="bell" aria-label="Notifikasi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        <span class="badge-dot">3</span>
+      </button>
+      <div class="top-av">RA</div>
+    </div>
+
+    <div class="content">
+      <!-- KPIs -->
+      <section class="kpis">
+        <div class="card kpi">
+          <div class="k-top"><span>Revenue (MTD)</span><span class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span></div>
+          <div class="k-val tnum">$84,120</div>
+          <div class="k-delta up">▲ 12.4% <span style="color:var(--muted);font-weight:500;">vs bulan lalu</span></div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none"><polyline fill="none" stroke="var(--primary)" stroke-width="2" points="0,28 15,24 30,26 45,18 60,20 75,12 90,14 105,6 120,8"/></svg>
+        </div>
+        <div class="card kpi">
+          <div class="k-top"><span>Deals aktif</span><span class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></span></div>
+          <div class="k-val tnum">312</div>
+          <div class="k-delta up">▲ 8 deal baru minggu ini</div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none"><polyline fill="none" stroke="var(--accent)" stroke-width="2" points="0,20 15,22 30,16 45,18 60,10 75,14 90,8 105,10 120,5"/></svg>
+        </div>
+        <div class="card kpi">
+          <div class="k-top"><span>Win rate</span><span class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17M14 14.66V17M6 4h12v5a6 6 0 0 1-12 0z"/></svg></span></div>
+          <div class="k-val tnum">62.3%</div>
+          <div class="k-delta up">▲ 3.1%</div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none"><polyline fill="none" stroke="var(--good)" stroke-width="2" points="0,24 15,20 30,22 45,16 60,18 75,12 90,13 105,9 120,10"/></svg>
+        </div>
+        <div class="card kpi">
+          <div class="k-top"><span>Kontak baru</span><span class="k-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span></div>
+          <div class="k-val tnum">1,204</div>
+          <div class="k-delta down">▼ 2.0% <span style="color:var(--muted);font-weight:500;">vs bulan lalu</span></div>
+          <svg class="spark" viewBox="0 0 120 34" preserveAspectRatio="none"><polyline fill="none" stroke="var(--bad)" stroke-width="2" points="0,8 15,10 30,9 45,14 60,12 75,16 90,15 105,20 120,22"/></svg>
+        </div>
+      </section>
+
+      <!-- CHARTS -->
+      <section class="charts">
+        <div class="card">
+          <div class="card-head">
+            <div><h3>Revenue vs Target</h3><div class="sub">12 bulan terakhir</div></div>
+            <div class="seg"><button class="on">12B</button><button>6B</button><button>30H</button></div>
+          </div>
+          <svg viewBox="0 0 620 220" width="100%" height="220" preserveAspectRatio="none" role="img" aria-label="Grafik revenue vs target 12 bulan">
+            <g stroke="var(--grid-line)" stroke-width="1">
+              <line x1="0" y1="40" x2="620" y2="40"/><line x1="0" y1="90" x2="620" y2="90"/>
+              <line x1="0" y1="140" x2="620" y2="140"/><line x1="0" y1="190" x2="620" y2="190"/>
+            </g>
+            <polyline fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 5" points="10,150 65,145 120,140 175,130 230,132 285,120 340,110 395,105 450,95 505,88 560,80 610,74"/>
+            <polygon fill="var(--primary)" opacity="0.12" points="10,170 65,160 120,165 175,140 230,148 285,120 340,125 395,100 450,108 505,78 560,88 610,60 610,210 10,210"/>
+            <polyline fill="none" stroke="var(--primary)" stroke-width="3" points="10,170 65,160 120,165 175,140 230,148 285,120 340,125 395,100 450,108 505,78 560,88 610,60"/>
+            <circle cx="610" cy="60" r="5" fill="var(--primary)"/><circle cx="610" cy="60" r="9" fill="var(--primary)" opacity="0.2"/>
+          </svg>
+          <div class="legend">
+            <span><i style="background:var(--primary)"></i>Revenue aktual</span>
+            <span><i style="background:var(--muted)"></i>Target</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h3>Win / Loss</h3><div class="sub">Kuartal ini</div></div></div>
+          <svg viewBox="0 0 200 200" width="100%" height="180" role="img" aria-label="Donut win loss">
+            <circle cx="100" cy="100" r="70" fill="none" stroke="var(--grid-line)" stroke-width="26"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="var(--good)" stroke-width="26" stroke-dasharray="273 440" stroke-dashoffset="0" transform="rotate(-90 100 100)" stroke-linecap="butt"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="var(--warn)" stroke-width="26" stroke-dasharray="110 440" stroke-dashoffset="-273" transform="rotate(-90 100 100)"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="var(--bad)" stroke-width="26" stroke-dasharray="57 440" stroke-dashoffset="-383" transform="rotate(-90 100 100)"/>
+            <text x="100" y="96" text-anchor="middle" font-size="30" font-weight="800" fill="var(--text)">62%</text>
+            <text x="100" y="118" text-anchor="middle" font-size="12" fill="var(--muted)">win rate</text>
+          </svg>
+          <div class="legend" style="justify-content:center;">
+            <span><i style="background:var(--good)"></i>Won 62%</span>
+            <span><i style="background:var(--warn)"></i>Open 25%</span>
+            <span><i style="background:var(--bad)"></i>Lost 13%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PIPELINE + ACTIVITY -->
+      <section class="split">
+        <div class="card">
+          <div class="card-head"><div><h3>Pipeline per tahap</h3><div class="sub">Nilai deal (juta Rp)</div></div></div>
+          <svg viewBox="0 0 620 210" width="100%" height="210" role="img" aria-label="Bar chart pipeline per tahap">
+            <g stroke="var(--grid-line)" stroke-width="1"><line x1="0" y1="50" x2="620" y2="50"/><line x1="0" y1="100" x2="620" y2="100"/><line x1="0" y1="150" x2="620" y2="150"/></g>
+            <g>
+              <rect x="30"  y="60"  width="70" height="120" rx="4" fill="var(--primary)"/>
+              <rect x="140" y="40"  width="70" height="140" rx="4" fill="var(--primary)" opacity="0.85"/>
+              <rect x="250" y="95"  width="70" height="85"  rx="4" fill="var(--primary)" opacity="0.7"/>
+              <rect x="360" y="120" width="70" height="60"  rx="4" fill="var(--accent)"/>
+              <rect x="470" y="150" width="70" height="30"  rx="4" fill="var(--good)"/>
+            </g>
+            <g fill="var(--muted)" font-size="11" text-anchor="middle">
+              <text x="65" y="198">Lead</text><text x="175" y="198">Qualified</text><text x="285" y="198">Proposal</text><text x="395" y="198">Nego</text><text x="505" y="198">Closed</text>
+            </g>
+          </svg>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3>Aktivitas terbaru</h3><div class="sub">Audit log</div></div></div>
+          <div class="feed">
+            <div class="feed-item"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></div><div><div class="ft"><b>Sari W.</b> menandai deal <b>PT Maju Jaya</b> sebagai Won</div><div class="fm">4 menit lalu · $12,500</div></div></div>
+            <div class="feed-item"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><div><div class="ft"><b>Budi S.</b> mengubah kontak <b>CV Sinar</b></div><div class="fm">22 menit lalu</div></div></div>
+            <div class="feed-item"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div><div><div class="ft"><b>Admin</b> menambah user <b>Dewi R.</b> (role Staff)</div><div class="fm">1 jam lalu</div></div></div>
+            <div class="feed-item"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div><div class="ft"><b>Sari W.</b> mengekspor <b>Laporan Q3</b> (PDF)</div><div class="fm">2 jam lalu</div></div></div>
+            <div class="feed-item"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/></svg></div><div><div class="ft">Deal <b>Toko Berkah</b> tidak ada aktivitas 14 hari</div><div class="fm">Hari ini</div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TABLE -->
+      <section class="card">
+        <div class="card-head"><div><h3>Contacts &amp; Deals</h3><div class="sub" id="rowcount">6 dari 6 baris</div></div></div>
+        <div class="toolbar">
+          <button class="chip on" data-filter="all">Semua</button>
+          <button class="chip" data-filter="won">Won</button>
+          <button class="chip" data-filter="open">Open</button>
+          <button class="chip" data-filter="lost">Lost</button>
+          <div class="search tbl-search" style="max-width:230px;margin-left:auto;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="tblsearch" placeholder="Cari nama / perusahaan…" aria-label="Cari di tabel"/>
+          </div>
+          <button class="btn" data-export="Excel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Excel</button>
+          <button class="btn primary" data-export="PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M7 10l5 5 5-5M5 21h14"/></svg>PDF</button>
+        </div>
+        <div style="overflow-x:auto;">
+        <table id="tbl">
+          <thead><tr>
+            <th data-sort="name">Kontak <span class="arw">▲▼</span></th>
+            <th data-sort="company">Perusahaan <span class="arw">▲▼</span></th>
+            <th data-sort="stage">Tahap <span class="arw">▲▼</span></th>
+            <th data-sort="owner">Owner <span class="arw">▲▼</span></th>
+            <th data-sort="value" style="text-align:right;">Nilai <span class="arw">▲▼</span></th>
+            <th data-sort="date">Aktivitas <span class="arw">▲▼</span></th>
+          </tr></thead>
+          <tbody>
+            <tr data-stage="won"><td><div class="who"><div class="av" style="background:#1e40af">MJ</div><div><div class="nm">M. Jaya</div><div class="em">jaya@majujaya.id</div></div></div></td><td>PT Maju Jaya</td><td><span class="pill won">Won</span></td><td><span class="role admin">Admin</span></td><td style="text-align:right" class="tnum">$12,500</td><td>4 mnt lalu</td></tr>
+            <tr data-stage="open"><td><div class="who"><div class="av" style="background:#d97706">SW</div><div><div class="nm">Sinar W.</div><div class="em">cs@sinar.co.id</div></div></div></td><td>CV Sinar</td><td><span class="pill open">Open</span></td><td><span class="role manager">Manager</span></td><td style="text-align:right" class="tnum">$8,200</td><td>22 mnt lalu</td></tr>
+            <tr data-stage="open"><td><div class="who"><div class="av" style="background:#059669">TB</div><div><div class="nm">Toko Berkah</div><div class="em">owner@berkah.id</div></div></div></td><td>Toko Berkah</td><td><span class="pill open">Open</span></td><td><span class="role staff">Staff</span></td><td style="text-align:right" class="tnum">$3,750</td><td>2 jam lalu</td></tr>
+            <tr data-stage="lost"><td><div class="who"><div class="av" style="background:#dc2626">RS</div><div><div class="nm">Rizky S.</div><div class="em">rizky@retail.id</div></div></div></td><td>Retail Sentosa</td><td><span class="pill lost">Lost</span></td><td><span class="role staff">Staff</span></td><td style="text-align:right" class="tnum">$5,000</td><td>1 hari lalu</td></tr>
+            <tr data-stage="won"><td><div class="who"><div class="av" style="background:#6d28d9">DK</div><div><div class="nm">Dewi K.</div><div class="em">dewi@kreasi.id</div></div></div></td><td>Kreasi Digital</td><td><span class="pill won">Won</span></td><td><span class="role manager">Manager</span></td><td style="text-align:right" class="tnum">$21,900</td><td>2 hari lalu</td></tr>
+            <tr data-stage="open"><td><div class="who"><div class="av" style="background:#0ea5e9">AP</div><div><div class="nm">Andi P.</div><div class="em">andi@prima.id</div></div></div></td><td>Prima Logistik</td><td><span class="pill open">Open</span></td><td><span class="role admin">Admin</span></td><td style="text-align:right" class="tnum">$14,300</td><td>3 hari lalu</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="tbl-foot">
+          <span>Menampilkan 1–6 dari 312 kontak</span>
+          <div class="pager"><button>‹</button><button class="on">1</button><button>2</button><button>3</button><button>…</button><button>52</button><button>›</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toasts"></div>
+
+<script>
+  const root=document.documentElement;
+  // style switcher
+  document.querySelectorAll('.sw-btn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      root.setAttribute('data-style',b.dataset.set);
+      document.querySelectorAll('.sw-btn').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
+    });
+  });
+  root.setAttribute('data-style','enterprise');
+
+  // toast helper
+  function toast(msg){
+    const t=document.createElement('div');t.className='toast';
+    t.innerHTML='<span class="dotok"></span>'+msg;
+    document.getElementById('toasts').appendChild(t);
+    setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(()=>t.remove(),300);},2600);
+  }
+  document.querySelectorAll('[data-export]').forEach(b=>b.addEventListener('click',()=>toast('Mengekspor data ke '+b.dataset.export+'…')));
+  document.getElementById('bell').addEventListener('click',()=>toast('3 notifikasi belum dibaca'));
+
+  // table filter + search
+  const rows=[...document.querySelectorAll('#tbl tbody tr')];
+  const count=document.getElementById('rowcount');
+  let activeFilter='all', q='';
+  function apply(){
+    let shown=0;
+    rows.forEach(r=>{
+      const okF = activeFilter==='all' || r.dataset.stage===activeFilter;
+      const okQ = !q || r.innerText.toLowerCase().includes(q);
+      const vis = okF && okQ; r.style.display=vis?'':'none'; if(vis)shown++;
+    });
+    count.textContent=shown+' dari '+rows.length+' baris';
+  }
+  document.querySelectorAll('.chip[data-filter]').forEach(c=>c.addEventListener('click',()=>{
+    document.querySelectorAll('.chip[data-filter]').forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');activeFilter=c.dataset.filter;apply();
+  }));
+  document.getElementById('tblsearch').addEventListener('input',e=>{q=e.target.value.toLowerCase();apply();});
+
+  // simple sort
+  const tbody=document.querySelector('#tbl tbody');
+  document.querySelectorAll('th[data-sort]').forEach((th,i)=>{
+    let asc=true;
+    th.addEventListener('click',()=>{
+      const idx=[...th.parentNode.children].indexOf(th);
+      const sorted=[...tbody.querySelectorAll('tr')].sort((a,b)=>{
+        const x=a.children[idx].innerText.replace(/[$,]/g,''), y=b.children[idx].innerText.replace(/[$,]/g,'');
+        const nx=parseFloat(x), ny=parseFloat(y);
+        if(!isNaN(nx)&&!isNaN(ny)) return asc?nx-ny:ny-nx;
+        return asc?x.localeCompare(y):y.localeCompare(x);
+      });
+      asc=!asc; sorted.forEach(r=>tbody.appendChild(r));
+    });
+  });
+</script>

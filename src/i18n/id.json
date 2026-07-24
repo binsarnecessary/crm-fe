@@ -1,0 +1,146 @@
+{
+  "common": {
+    "save": "Simpan",
+    "cancel": "Batal",
+    "add": "Tambah",
+    "edit": "Ubah",
+    "delete": "Hapus",
+    "search": "Cari",
+    "export": "Ekspor",
+    "close": "Tutup",
+    "loading": "Memuat…",
+    "signIn": "Masuk",
+    "signOut": "Keluar"
+  },
+  "nav": {
+    "groupMain": "Utama",
+    "groupModules": "Modul",
+    "groupAdmin": "Admin",
+    "dashboard": "Dasbor",
+    "contacts": "Kontak",
+    "deals": "Deal / Pipeline",
+    "reports": "Laporan",
+    "hr": "HRIS",
+    "inventory": "Inventaris",
+    "finance": "Keuangan",
+    "roles": "Peran & Izin",
+    "audit": "Log Audit",
+    "settings": "Pengaturan"
+  },
+  "page": {
+    "dashboard": { "title": "Dasbor", "crumb": "Beranda / Ringkasan" },
+    "contacts": { "title": "Kontak", "crumb": "Beranda / Kontak" },
+    "deals": { "title": "Deal / Pipeline", "crumb": "Beranda / Deal" },
+    "reports": { "title": "Laporan", "crumb": "Beranda / Laporan" },
+    "hr": { "title": "HRIS", "crumb": "Beranda / Modul / HRIS" },
+    "inventory": { "title": "Inventaris", "crumb": "Beranda / Modul / Inventaris" },
+    "finance": { "title": "Keuangan", "crumb": "Beranda / Modul / Keuangan" },
+    "roles": { "title": "Pengguna & Peran", "crumb": "Beranda / Admin / Pengguna" },
+    "audit": { "title": "Log Audit", "crumb": "Beranda / Admin / Audit" },
+    "settings": { "title": "Pengaturan", "crumb": "Beranda / Pengaturan" },
+    "fallback": { "title": "Nova CRM", "crumb": "Beranda" }
+  },
+  "topbar": {
+    "searchPlaceholder": "Cari kontak, deal, laporan…",
+    "notifications": "Notifikasi",
+    "markAllRead": "Tandai semua dibaca",
+    "allCaughtUp": "Semua sudah terbaca.",
+    "toggleTheme": "Ganti tema",
+    "account": "Menu akun",
+    "searching": "Mencari…",
+    "noResults": "Tidak ada hasil",
+    "noResultsHint": "Coba nama, perusahaan, atau nomor lain.",
+    "searchHint": "Ketik minimal 2 karakter untuk mencari."
+  },
+  "search": {
+    "contacts": "Kontak",
+    "deals": "Deal",
+    "employees": "Karyawan",
+    "products": "Produk",
+    "invoices": "Faktur",
+    "users": "Pengguna"
+  },
+  "language": {
+    "label": "Bahasa",
+    "id": "Bahasa Indonesia",
+    "en": "English",
+    "idShort": "ID",
+    "enShort": "EN"
+  },
+  "auth": {
+    "login": {
+      "brand": "Nova CRM",
+      "subtitle": "Masuk ke ruang kerja Anda",
+      "emailLabel": "Email",
+      "passwordLabel": "Kata sandi",
+      "submit": "Masuk",
+      "noAccount": "Belum punya akun?",
+      "createOne": "Buat akun",
+      "forgot": "Lupa kata sandi?",
+      "demo": "Demo:"
+    },
+    "register": {
+      "title": "Buat akun Anda",
+      "subtitle": "Mulai dengan Nova CRM",
+      "nameLabel": "Nama lengkap",
+      "emailLabel": "Email",
+      "passwordLabel": "Kata sandi",
+      "confirmLabel": "Konfirmasi",
+      "submit": "Buat akun",
+      "haveAccount": "Sudah punya akun?",
+      "signIn": "Masuk",
+      "created": "Akun dibuat — mengarahkan Anda masuk."
+    },
+    "forgot": {
+      "title": "Lupa kata sandi",
+      "subtitle": "Kami akan mengirim tautan atur ulang ke email Anda",
+      "emailLabel": "Email",
+      "submit": "Kirim tautan atur ulang",
+      "back": "Kembali ke halaman masuk",
+      "successTitle": "Periksa email Anda",
+      "successBody": "Jika akun untuk {email} ada, tautan atur ulang sedang dikirim.",
+      "openLink": "Buka tautan atur ulang"
+    },
+    "reset": {
+      "title": "Atur ulang kata sandi",
+      "subtitle": "Pilih kata sandi baru",
+      "newLabel": "Kata sandi baru",
+      "confirmLabel": "Konfirmasi kata sandi",
+      "submit": "Atur ulang kata sandi",
+      "back": "Kembali ke halaman masuk",
+      "success": "Kata sandi diatur ulang — silakan masuk.",
+      "missingToken": "Tautan atur ulang ini tidak memiliki token.",
+      "requestNew": "Minta tautan baru"
+    }
+  },
+  "settings": {
+    "profile": { "title": "Profil", "sub": "Detail akun Anda" },
+    "appearance": {
+      "title": "Tampilan",
+      "sub": "Beralih antara kaca terang dan gelap",
+      "switchLight": "Beralih ke terang",
+      "switchDark": "Beralih ke gelap"
+    },
+    "language": {
+      "title": "Bahasa",
+      "sub": "Pilih bahasa yang Anda inginkan"
+    },
+    "session": { "title": "Sesi", "sub": "Keluar dari perangkat ini" },
+    "password": {
+      "title": "Ubah kata sandi",
+      "sub": "Perbarui kata sandi akun Anda",
+      "currentLabel": "Kata sandi saat ini",
+      "newLabel": "Kata sandi baru",
+      "confirmLabel": "Konfirmasi kata sandi baru",
+      "submit": "Perbarui kata sandi",
+      "success": "Kata sandi diperbarui."
+    }
+  },
+  "validation": {
+    "email": "Masukkan alamat email yang valid.",
+    "passwordMin": "Kata sandi harus minimal 6 karakter.",
+    "nameMin": "Masukkan nama lengkap Anda.",
+    "passwordMismatch": "Kata sandi tidak cocok.",
+    "required": "Kolom ini wajib diisi."
+  }
+}
